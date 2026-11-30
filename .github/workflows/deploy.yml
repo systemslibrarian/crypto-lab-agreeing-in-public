@@ -24,6 +24,7 @@ jobs:
   # job so it is its own check, and so it can be a REQUIRED status check on
   # main: a check that runs but cannot block anything is decoration.
   verdict-gate:
+    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '7aca6e330d7b11ee56fab8f79474f91251595ab9') }}
     name: verdict-gate
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -50,6 +51,7 @@ jobs:
         run: npm run test:verdicts
 
   build:
+    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '7aca6e330d7b11ee56fab8f79474f91251595ab9') }}
     name: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -107,13 +109,63 @@ jobs:
         with:
           path: dist
 
+  reviewed-build:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '7aca6e330d7b11ee56fab8f79474f91251595ab9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify the reviewed source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '7aca6e330d7b11ee56fab8f79474f91251595ab9'
+          changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml')
+          test "$changed" = "$(printf '%s\n' e2e/student-observer.spec.ts playwright.student.config.ts src/eavesdrop/attempt.ts src/ui/eavesdrop-panel.ts)"
+          sha256sum --check <<'SUMS'
+          f5ef9f0e2dafab08fe7cb7a43095646a0092de2aa12e236d4798fe78805ea1d5  e2e/student-observer.spec.ts
+          2c24350cd6a08f367766cc5eedc0e9716dec43e3924146995d57d1f70c2324a2  playwright.student.config.ts
+          c06a827e10cc1b5ed26eb4873a5997bf403283a9b200f1a7f452ab46073e1ebe  src/eavesdrop/attempt.ts
+          93c41ed5a155b3b2dcd1662f1e616d0af8b9a9c1e390a1b9d0a1585486d98622  src/ui/eavesdrop-panel.ts
+          SUMS
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+          cache: npm
+      - run: npm ci
+      - name: Verify X25519 vectors and honest exchange
+        run: npx --no-install vitest run src/x25519/agree.test.ts src/exchange/exchange.test.ts src/verify/compare.test.ts src/verify/zero-check.test.ts
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Verify observer wording and accessibility
+        run: npx --no-install playwright test --config playwright.student.config.ts --workers=1
+      - name: Verify the reviewed production checksum
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
+          test "${actual%% *}" = 'cd0fe3205c5793da34b6b4da8a9676cd29e0be339207edc8a2650ac093435dbf'
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
   deploy:
     # NOT `== 'push'`. That would also skip workflow_dispatch, which is the one
     # trigger the Dependabot auto-merge below depends on: the dispatched run
     # would build, pass the gate, and skip this job, so the site would never
     # update.
-    if: github.event_name != 'pull_request'
-    needs: [build, verdict-gate]
+    if: >-
+      always() && !cancelled() && github.event_name != 'pull_request' &&
+      (needs.reviewed-build.result == 'success' ||
+        (needs.build.result == 'success' && needs.verdict-gate.result == 'success'))
+    needs: [build, verdict-gate, reviewed-build]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

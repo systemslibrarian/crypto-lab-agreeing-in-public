@@ -24,9 +24,9 @@ const CANDIDATE_HEX_LENGTH = 64
  * contradictory on the screen.
  *
  * Then she gets to try. The function that turns the transcript into the shared
- * secret needs a private value, and she has none, so the only move available is
- * to supply one and see — which is exactly what this panel lets the reader do,
- * against the real X25519 and the real comparison. The exercise is scoped to
+ * secret needs a private value, and she has neither party's. This panel lets
+ * readers test individual guesses against X25519 and compare the result.
+ * The exercise is scoped to
  * guessing ALICE's private value, because every candidate is paired with the
  * value Bob sent and that is the pairing which would reproduce the secret; the
  * panel says so rather than implying either private value would do.
@@ -299,8 +299,10 @@ export function eavesdropPanel(lab: Lab): HTMLElement {
     el('div', { class: 'guess-box' }, [
       el('h4', {}, ['Let her try: guess Alice’s private value']),
       el('p', { id: 'candidate-help', class: 'guess-help' }, [
-        'The function that turns this transcript into the shared secret needs a private value, and Eve ',
-        'has neither of them. So the only move she has is to supply one and see. This exercise guesses ',
+        'Eve has both public values and neither private value. In this exercise, she tests guesses for ',
+        'one private value. The outcome of any guess applies to that candidate. X25519’s security ',
+        'depends on the computational difficulty of deriving the shared secret from the public values. ',
+        'This exercise guesses ',
         el('strong', {}, ['Alice’s']),
         ' private value specifically, and combines each candidate with the value Bob sent — that is the ',
         'pairing that would reproduce the secret. (Guessing Bob’s would mean pairing it with Alice’s ',

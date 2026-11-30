@@ -2,14 +2,10 @@ import { agree } from '../x25519/agree.js'
 import { firstDifference, sameBytes } from '../verify/compare.js'
 
 /**
- * What an eavesdropper can actually do, run for real.
+ * Check one learner-supplied guess for Alice's private value.
  *
- * She has the two public values and the starting value — the complete
- * transcript. What she wants is the shared secret. The function that produces
- * it needs a PRIVATE value, and she has none, so the only move available to her
- * is to supply one and see. That is what this does: it takes a candidate
- * private value, runs the same real X25519 the honest parties ran, and compares
- * the result to the secret they are holding.
+ * Given the public transcript, this computes X25519 with a candidate private
+ * value and compares the result with the secret held by the honest parties.
  *
  * The comparison is src/verify/compare.ts's, the same one the headline verdict
  * uses, and `recovered` is its answer rather than a constant. Nothing here
