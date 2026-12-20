@@ -151,8 +151,8 @@ function sources(): HTMLElement {
           ]),
           el('li', { role: 'listitem' }, [
             link('https://systemslibrarian.github.io/crypto-lab-what-is-pqc/', 'What is PQC'),
-            ' — quantum computers exist today. See why breaking this exchange at real key sizes ',
-            'would require much more powerful, reliable hardware and why people are preparing now.',
+            ' — quantum computers already exist. Fault tolerance controls errors. See why Q-Day ',
+            'also requires enough capacity and speed to compromise a real key exchange.',
           ]),
         ]),
       ]),

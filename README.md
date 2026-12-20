@@ -157,7 +157,7 @@ npm run preview      # serves dist/ on port 4731
 - [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) — five generations
   of this idea, from 1976 to post-quantum hybrids.
 - [What is PQC](https://systemslibrarian.github.io/crypto-lab-what-is-pqc/) — why the hard problem
-  under this exchange could be solved by a sufficiently large, fault-tolerant quantum computer. Quantum computers already exist, but that capability at deployed key sizes has yet to be publicly demonstrated.
+  under this exchange could be solved by a sufficiently large, fault-tolerant quantum computer. Quantum computers exist today. Fault tolerance controls errors, but even a fault-tolerant machine can be too small or slow to compromise a deployed key exchange. That practical capability would mark Q-Day for this exchange.
 
 ## Build & Verify
 
