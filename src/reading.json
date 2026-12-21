@@ -1,0 +1,10 @@
+[
+  {
+    "label": "X25519 key agreement",
+    "citation": "A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
+    "doi": "10.17487/RFC7748",
+    "catalogId": "CL18696",
+    "checkedUtc": "2026-12-21",
+    "note": "Defines the X25519 operation, its published vectors and the all-zero shared-secret check used by the exchange exhibit."
+  }
+]

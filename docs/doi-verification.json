@@ -1,0 +1,24 @@
+{
+  "checkedUtc": "2026-12-21T10:37:47.338616+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL18696",
+      "catalogRowAtCheck": 43729,
+      "doi": "10.17487/RFC7748",
+      "crossrefDoi": "10.17487/rfc7748",
+      "title": "Elliptic Curves for Security",
+      "authors": [
+        "A. Langley",
+        "M. Hamburg",
+        "S. Turner"
+      ],
+      "year": "2016",
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc7748",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC7748",
+      "note": null
+    }
+  ]
+}
