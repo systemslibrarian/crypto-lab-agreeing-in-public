@@ -1,7 +1,24 @@
 {
-  "checkedUtc": "2026-12-21T10:37:47.338616+00:00",
+  "checkedUtc": "2026-12-21T22:56:19.847178+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
+    {
+      "doi": "10.1007/11745853_14",
+      "crossrefDoi": "10.1007/11745853_14",
+      "title": "Curve25519: New Diffie-Hellman Speed Records",
+      "authors": [
+        "Daniel J. Bernstein"
+      ],
+      "year": 2006,
+      "publisher": "Springer Berlin Heidelberg",
+      "crossrefPages": "207-228",
+      "officialSource": "https://link.springer.com/chapter/10.1007/11745853_14",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/11745853_14",
+      "catalogId": "CL10186",
+      "catalogRowAtCheck": 33599,
+      "citation": "Daniel J. Bernstein. Curve25519: New Diffie-Hellman Speed Records. Public Key Cryptography – PKC 2006, pp. 207–228, 2006.",
+      "checkedUtc": "2026-12-21T22:55:50.227999+00:00"
+    },
     {
       "catalogId": "CL18696",
       "catalogRowAtCheck": 43729,
@@ -20,5 +37,6 @@
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC7748",
       "note": null
     }
-  ]
+  ],
+  "enrichmentScope": "Original construction paper selected for direct relevance to this lab; maximum five DOI citations. Bibliographic/interface maintenance only."
 }

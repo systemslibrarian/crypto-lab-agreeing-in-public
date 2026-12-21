@@ -223,6 +223,7 @@ under a second.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+- **Original Curve25519 design.** Daniel J. Bernstein. Curve25519: New Diffie-Hellman Speed Records. Public Key Cryptography – PKC 2006, pp. 207–228, 2006. [doi:10.1007/11745853_14](https://doi.org/10.1007/11745853_14). Explains the design and implementation of the Curve25519 key-agreement function. RFC 7748 below supplies the X25519 encoding and interoperability vectors used here.
 - **X25519 key agreement.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). Defines the X25519 operation, its published vectors and the all-zero shared-secret check used by the exchange exhibit.
 
 <!-- END GENERATED FURTHER READING -->

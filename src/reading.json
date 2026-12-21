@@ -1,5 +1,13 @@
 [
   {
+    "label": "Original Curve25519 design",
+    "citation": "Daniel J. Bernstein. Curve25519: New Diffie-Hellman Speed Records. Public Key Cryptography – PKC 2006, pp. 207–228, 2006.",
+    "doi": "10.1007/11745853_14",
+    "catalogId": "CL10186",
+    "checkedUtc": "2026-12-21",
+    "note": "Explains the design and implementation of the Curve25519 key-agreement function. RFC 7748 below supplies the X25519 encoding and interoperability vectors used here."
+  },
+  {
     "label": "X25519 key agreement",
     "citation": "A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
     "doi": "10.17487/RFC7748",
