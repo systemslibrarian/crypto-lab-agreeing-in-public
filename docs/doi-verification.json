@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T22:56:19.847178+00:00",
+  "checkedUtc": "2026-12-22T02:59:26.273463+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -36,7 +36,85 @@
       "officialSource": "https://www.rfc-editor.org/info/rfc7748",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC7748",
       "note": null
+    },
+    {
+      "doi": "10.1109/TIT.1976.1055638",
+      "crossrefDoi": "10.1109/tit.1976.1055638",
+      "title": "New directions in cryptography",
+      "authors": [
+        "W. Diffie",
+        "M. Hellman"
+      ],
+      "editors": [],
+      "year": 1976,
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "citation": "W. Diffie, M. Hellman. New directions in cryptography. IEEE Transactions on Information Theory 22(6), pp. 644–654, 1976.",
+      "officialSource": "https://doi.org/10.1109/TIT.1976.1055638",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/TIT.1976.1055638",
+      "catalogId": "CL10131",
+      "checkedUtc": "2026-12-22T02:59:26.272733+00:00",
+      "editionNote": "Original IEEE article, November 1976. Catalog CL10131 records the 1976 title/year but carries the DOI of the 2022 ACM collected-work reprint (10.1145/3549993.3550007). Reading selects the original article DOI; no edition/file equivalence is asserted.",
+      "catalogRowAtCheck": 28403,
+      "catalogIdentityStatus": "Catalog title and 1976 year identify New Directions in Cryptography, but its DOI is the 2022 ACM collected-work reprint 10.1145/3549993.3550007. Reading selects the original IEEE 1976 article DOI. Edition discrepancy disclosed; the two files are not claimed to be byte-equivalent."
+    },
+    {
+      "doi": "10.1007/3-540-39799-X_31",
+      "crossrefDoi": "10.1007/3-540-39799-x_31",
+      "title": "Use of Elliptic Curves in Cryptography",
+      "authors": [
+        "Victor S. Miller"
+      ],
+      "editors": [],
+      "year": 1986,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Victor S. Miller. Use of Elliptic Curves in Cryptography. CRYPTO ’85, LNCS 218, pp. 417–426, 1986.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-39799-X_31",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-39799-X_31",
+      "catalogId": "CL10134",
+      "checkedUtc": "2026-12-22T02:59:26.273435+00:00",
+      "primaryMetadataSource": "https://link.springer.com/chapter/10.1007/3-540-39799-X_31",
+      "editionNote": "CRYPTO 1985 proceedings published in 1986, following the publisher citation and copyright. Crossref omits the issued year; the 2000 online archive date is not used as the original publication year.",
+      "catalogRowAtCheck": 28406,
+      "catalogIdentityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Work identity only; no PDF byte-equivalence claim."
     }
   ],
-  "enrichmentScope": "Original construction paper selected for direct relevance to this lab; maximum five DOI citations. Bibliographic/interface maintenance only."
+  "enrichmentScope": "Minimum-four relevant catalog work selections for a deterministic password-derivation profile and the historical construction lineage of X25519 key agreement. Original publications and normative implementation standards preferred; teaching profiles and edition discrepancies are explicit.",
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T02:59:26.273460+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1007/11745853_14",
+        "catalogId": "CL10186",
+        "catalogRowAtCheck": 33599,
+        "catalogReviewStatusAtCheck": "Read",
+        "identityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Work identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "Explains the design and implementation of the Curve25519 key-agreement function. RFC 7748 below supplies the X25519 encoding and interoperability vectors used here."
+      },
+      {
+        "doi": "10.17487/RFC7748",
+        "catalogId": "CL18696",
+        "catalogRowAtCheck": 43729,
+        "catalogReviewStatusAtCheck": "Read",
+        "identityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Defines the X25519 operation, its published vectors and the all-zero shared-secret check used by the exchange exhibit."
+      },
+      {
+        "doi": "10.1109/TIT.1976.1055638",
+        "catalogId": "CL10131",
+        "catalogRowAtCheck": 28403,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Catalog title and 1976 year identify New Directions in Cryptography, but its DOI is the 2022 ACM collected-work reprint 10.1145/3549993.3550007. Reading selects the original IEEE 1976 article DOI. Edition discrepancy disclosed; the two files are not claimed to be byte-equivalent.",
+        "selectionReason": "The original Diffie–Hellman publication introduces the public-channel key-agreement idea illustrated by the lab. Read it as the construction lineage; RFC 7748 separately defines the concrete X25519 function and encodings."
+      },
+      {
+        "doi": "10.1007/3-540-39799-X_31",
+        "catalogId": "CL10134",
+        "catalogRowAtCheck": 28406,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Work identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "Miller’s original elliptic-curve key-agreement proposal connects the general Diffie–Hellman idea to curve groups. This historical construction reading precedes Curve25519; the Bernstein paper and RFC 7748 define the lab’s particular curve and function."
+      }
+    ]
+  }
 }
