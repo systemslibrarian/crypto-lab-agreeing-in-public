@@ -106,20 +106,6 @@
       "checkedUtc": "2026-12-23"
     },
     {
-      "doi": "10.1145/191177.191231",
-      "title": "Parallel collision search with application to hash functions and discrete logarithms",
-      "authors": [
-        "Paul C. van Oorschot",
-        "Michael J. Wiener"
-      ],
-      "year": 1994,
-      "venue": "Proceedings of the 2nd ACM Conference on Computer and Communications Security, pp. 210–218",
-      "catalogId": "CL11323",
-      "citation": "Paul C. van Oorschot, Michael J. Wiener. Parallel collision search with application to hash functions and discrete logarithms. 2nd ACM Conference on Computer and Communications Security (CCS ’94), pp. 210–218, 1994.",
-      "metadataSource": "https://api.openalex.org/works/doi:10.1145/191177.191231",
-      "checkedUtc": "2026-12-23"
-    },
-    {
       "doi": "10.1109/CSF.2019.00013",
       "title": "Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman",
       "authors": [
