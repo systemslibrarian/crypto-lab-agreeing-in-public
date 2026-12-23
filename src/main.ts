@@ -5,6 +5,7 @@ import { eavesdropPanel } from './ui/eavesdrop-panel.js'
 import { el } from './ui/dom.js'
 import { exchangePanel } from './ui/exchange-panel.js'
 import { identityPanel } from './ui/identity-panel.js'
+import { exhibitStrip, EXHIBITS, mountExhibitStrip } from './ui/exhibit-strip.js'
 import { createLab } from './ui/state.js'
 
 /**
@@ -110,76 +111,14 @@ function announcer(): HTMLElement {
   })
 }
 
-function sources(): HTMLElement {
-  const link = (href: string, text: string): HTMLElement => el('a', { href }, [text])
-  return el('section', { class: 'band sources-band', id: 'sources', 'aria-labelledby': 'sources-heading' }, [
-    el('p', { class: 'eyebrow' }, ['Sources and where to go next']),
-    el('h2', { id: 'sources-heading' }, ['Read further']),
-    el('div', { class: 'sources-grid' }, [
-      el('div', {}, [
-        el('h3', {}, ['The specification']),
-        el('ul', { role: 'list' }, [
-          el('li', { role: 'listitem' }, [
-            link('https://www.rfc-editor.org/rfc/rfc7748', 'RFC 7748'),
-            ' — Elliptic Curves for Security. §4.1 fixes the starting value, §5.2 publishes the ',
-            'vectors this page checks itself against, and §6.1 is the worked exchange panel 2 performs.',
-          ]),
-          el('li', { role: 'listitem' }, [
-            link('https://github.com/paulmillr/noble-curves', '@noble/curves'),
-            ' — the audited library this page calls for the X25519 operations themselves.',
-          ]),
-        ]),
-      ]),
-      el('div', {}, [
-        el('h3', {}, ['Next in the Crypto Lab']),
-        el('ul', { role: 'list' }, [
-          el('li', { role: 'listitem' }, [
-            link('https://systemslibrarian.github.io/crypto-lab-locks-and-keys/', 'Locks and Keys'),
-            ' — the step before this one: what a public and a private value even are.',
-          ]),
-          el('li', { role: 'listitem' }, [
-            link('https://systemslibrarian.github.io/crypto-lab-https-padlock/', 'The HTTPS Padlock'),
-            ' — the step after: what the padlock in your address bar does and does not promise.',
-          ]),
-          el('li', { role: 'listitem' }, [
-            link('https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/', 'DH MITM'),
-            ' — panel 4’s gap turned into the actual attack, with the arithmetic on screen.',
-          ]),
-          el('li', { role: 'listitem' }, [
-            link('https://systemslibrarian.github.io/crypto-lab-key-exchange/', 'Key Exchange'),
-            ' — five generations of this idea, from 1976 to post-quantum hybrids.',
-          ]),
-          el('li', { role: 'listitem' }, [
-            link('https://systemslibrarian.github.io/crypto-lab-what-is-pqc/', 'What is PQC'),
-            ' — quantum computers already exist. Fault tolerance controls errors. See why Q-Day ',
-            'also requires enough capacity and speed to compromise a real key exchange.',
-          ]),
-        ]),
-      ]),
-    ]),
-  ])
-}
-
-function footer(): HTMLElement {
-  return el('footer', { class: 'scripture-footer' }, [
-    el('p', {}, [
-      'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31',
-    ]),
-  ])
-}
-
 const app = document.querySelector<HTMLElement>('#app')
 if (!app) throw new Error('#app is missing from index.html')
 
 const lab = createLab()
-const shell = el('div', { class: 'shell' }, [
-  announcer(),
-  hero(),
-  intro(),
-  analogyPanel(),
-  exchangePanel(lab),
-  eavesdropPanel(lab),
-  identityPanel(),
-  sources(),
-])
-app.append(shell, footer())
+const panels = [analogyPanel(), exchangePanel(lab), eavesdropPanel(lab), identityPanel()]
+panels.forEach((panel, index) => {
+  panel.id = EXHIBITS[index]!.id
+})
+const shell = el('div', { class: 'shell' }, [announcer(), hero(), intro(), exhibitStrip(), ...panels])
+app.append(shell)
+mountExhibitStrip(shell)
