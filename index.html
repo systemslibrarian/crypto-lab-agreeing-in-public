@@ -48,16 +48,34 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>The standard defining the X25519 exchange and validation checks used by the lab.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Original Curve25519 design.</strong> Daniel J. Bernstein. Curve25519: New Diffie-Hellman Speed Records. Public Key Cryptography – PKC 2006, pp. 207–228, 2006. <a href="https://doi.org/10.1007/11745853_14" target="_blank" rel="noopener noreferrer">doi:10.1007/11745853_14</a>. Explains the design and implementation of the Curve25519 key-agreement function. RFC 7748 below supplies the X25519 encoding and interoperability vectors used here.</li>
-      <li role="listitem"><strong>X25519 key agreement.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. Defines the X25519 operation, its published vectors and the all-zero shared-secret check used by the exchange exhibit.</li>
-      <li role="listitem"><strong>Original public-channel key agreement.</strong> W. Diffie, M. Hellman. New directions in cryptography. IEEE Transactions on Information Theory 22(6), pp. 644–654, 1976. <a href="https://doi.org/10.1109/TIT.1976.1055638" target="_blank" rel="noopener noreferrer">doi:10.1109/TIT.1976.1055638</a>. The original Diffie–Hellman publication introduces the public-channel key-agreement idea illustrated by the lab. Read it as the construction lineage; RFC 7748 separately defines the concrete X25519 function and encodings.</li>
-      <li role="listitem"><strong>Original elliptic-curve key-agreement proposal.</strong> Victor S. Miller. Use of Elliptic Curves in Cryptography. CRYPTO ’85, LNCS 218, pp. 417–426, 1986. <a href="https://doi.org/10.1007/3-540-39799-X_31" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-39799-X_31</a>. Miller’s original elliptic-curve key-agreement proposal connects the general Diffie–Hellman idea to curve groups. This historical construction reading precedes Curve25519; the Bernstein paper and RFC 7748 define the lab’s particular curve and function.</li>
+      <li><strong>Original Curve25519 design.</strong> Daniel J. Bernstein. Curve25519: New Diffie-Hellman Speed Records. Public Key Cryptography – PKC 2006, pp. 207–228, 2006. <a href="https://doi.org/10.1007/11745853_14" target="_blank" rel="noopener noreferrer">doi:10.1007/11745853_14</a>. Explains the design and implementation of the Curve25519 key-agreement function. RFC 7748 below supplies the X25519 encoding and interoperability vectors used here.</li>
+      <li><strong>X25519 key agreement.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. Defines the X25519 operation, its published vectors and the all-zero shared-secret check used by the exchange exhibit.</li>
+      <li><strong>Original public-channel key agreement.</strong> W. Diffie, M. Hellman. New directions in cryptography. IEEE Transactions on Information Theory 22(6), pp. 644–654, 1976. <a href="https://doi.org/10.1109/TIT.1976.1055638" target="_blank" rel="noopener noreferrer">doi:10.1109/TIT.1976.1055638</a>. The original Diffie–Hellman publication introduces the public-channel key-agreement idea illustrated by the lab. Read it as the construction lineage; RFC 7748 separately defines the concrete X25519 function and encodings.</li>
+      <li><strong>Original elliptic-curve key-agreement proposal.</strong> Victor S. Miller. Use of Elliptic Curves in Cryptography. CRYPTO ’85, LNCS 218, pp. 417–426, 1986. <a href="https://doi.org/10.1007/3-540-39799-X_31" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-39799-X_31</a>. Miller’s original elliptic-curve key-agreement proposal connects the general Diffie–Hellman idea to curve groups. This historical construction reading precedes Curve25519; the Bernstein paper and RFC 7748 define the lab’s particular curve and function.</li>
+      <li><strong>Man-in-the-middle and the station-to-station protocol.</strong> W. Diffie, P. C. van Oorschot, M. J. Wiener. Authentication and authenticated key exchanges. Designs, Codes and Cryptography 2(2), pp. 107–125, 1992. <a href="https://doi.org/10.1007/BF00124891" target="_blank" rel="noopener noreferrer">doi:10.1007/BF00124891</a>. Explains why an unauthenticated Diffie–Hellman exchange can be taken over by someone sitting in the middle, and introduces the station-to-station protocol, which signs the exchanged values so each side knows who it agreed with: the gap panel 4 shows.</li>
+      <li><strong>Binding identity to the exchange.</strong> Hugo Krawczyk. SIGMA: The ‘SIGn-and-MAc’ Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols. CRYPTO 2003, LNCS 2729, pp. 400–425, 2003. <a href="https://doi.org/10.1007/978-3-540-45146-4_24" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-45146-4_24</a>. Shows that signing the Diffie–Hellman values alone can leave a party mistaken about whom it shares the key with, and adds a MAC over the identity under the new key: the binding to this exchange that panel 4 says a full protocol must add.</li>
+      <li><strong>Discrete logarithms faster than trying every value.</strong> Paul C. van Oorschot, Michael J. Wiener. Parallel collision search with application to hash functions and discrete logarithms. 2nd ACM Conference on Computer and Communications Security (CCS ’94), pp. 210–218, 1994. <a href="https://doi.org/10.1145/191177.191231" target="_blank" rel="noopener noreferrer">doi:10.1145/191177.191231</a>. Runs Pollard’s rho and lambda ideas for discrete logarithms in parallel on many machines, with an elliptic-curve example: the kind of attack panel 3’s disclosure means when it says the best known attacks do better than trying every private value.</li>
+      <li><strong>Low-order and invalid-curve point attacks.</strong> Cas Cremers, Dennis Jackson. Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman. IEEE Computer Security Foundations Symposium (CSF 2019), 2019. <a href="https://doi.org/10.1109/CSF.2019.00013" target="_blank" rel="noopener noreferrer">doi:10.1109/CSF.2019.00013</a>. Models how small-subgroup and invalid-curve points let an attacker steer protocols that assume a prime-order Diffie–Hellman group, finds such attacks on deployed protocols, and evaluates defences such as excluding low-order elements: background for the all-zero check the exchange exhibit reports.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/">DH MITM</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-key-exchange/">Key Exchange</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-https-padlock/">HTTPS Padlock</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-locks-and-keys/">Locks and Keys</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-what-is-pqc/">What Is PQC</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <script type="module" src="/src/main.ts"></script>
   </body>

@@ -146,19 +146,6 @@ npm run build        # tsc -b && vite build
 npm run preview      # serves dist/ on port 4731
 ```
 
-## Related Demos
-
-- [Locks and Keys](https://systemslibrarian.github.io/crypto-lab-locks-and-keys/) — the step
-  before this one: what a public and a private value even are.
-- [The HTTPS Padlock](https://systemslibrarian.github.io/crypto-lab-https-padlock/) — the step
-  after: what the padlock in your address bar does and does not promise.
-- [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/) — panel 4's gap
-  turned into the actual attack, with the arithmetic on screen.
-- [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) — five generations
-  of this idea, from 1976 to post-quantum hybrids.
-- [What is PQC](https://systemslibrarian.github.io/crypto-lab-what-is-pqc/) — why the hard problem
-  under this exchange could be solved by a sufficiently large, fault-tolerant quantum computer. Quantum computers exist today. Fault tolerance controls errors, but even a fault-tolerant machine can be too small or slow to compromise a deployed key exchange. That practical capability would mark Q-Day for this exchange.
-
 ## Build & Verify
 
 ```bash
@@ -223,11 +210,29 @@ under a second.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Original Curve25519 design.** Daniel J. Bernstein. Curve25519: New Diffie-Hellman Speed Records. Public Key Cryptography – PKC 2006, pp. 207–228, 2006. [doi:10.1007/11745853_14](https://doi.org/10.1007/11745853_14). Explains the design and implementation of the Curve25519 key-agreement function. RFC 7748 below supplies the X25519 encoding and interoperability vectors used here.
 - **X25519 key agreement.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). Defines the X25519 operation, its published vectors and the all-zero shared-secret check used by the exchange exhibit.
 - **Original public-channel key agreement.** W. Diffie, M. Hellman. New directions in cryptography. IEEE Transactions on Information Theory 22(6), pp. 644–654, 1976. [doi:10.1109/TIT.1976.1055638](https://doi.org/10.1109/TIT.1976.1055638). The original Diffie–Hellman publication introduces the public-channel key-agreement idea illustrated by the lab. Read it as the construction lineage; RFC 7748 separately defines the concrete X25519 function and encodings.
 - **Original elliptic-curve key-agreement proposal.** Victor S. Miller. Use of Elliptic Curves in Cryptography. CRYPTO ’85, LNCS 218, pp. 417–426, 1986. [doi:10.1007/3-540-39799-X_31](https://doi.org/10.1007/3-540-39799-X_31). Miller’s original elliptic-curve key-agreement proposal connects the general Diffie–Hellman idea to curve groups. This historical construction reading precedes Curve25519; the Bernstein paper and RFC 7748 define the lab’s particular curve and function.
+- **Man-in-the-middle and the station-to-station protocol.** W. Diffie, P. C. van Oorschot, M. J. Wiener. Authentication and authenticated key exchanges. Designs, Codes and Cryptography 2(2), pp. 107–125, 1992. [doi:10.1007/BF00124891](https://doi.org/10.1007/BF00124891). Explains why an unauthenticated Diffie–Hellman exchange can be taken over by someone sitting in the middle, and introduces the station-to-station protocol, which signs the exchanged values so each side knows who it agreed with: the gap panel 4 shows.
+- **Binding identity to the exchange.** Hugo Krawczyk. SIGMA: The ‘SIGn-and-MAc’ Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols. CRYPTO 2003, LNCS 2729, pp. 400–425, 2003. [doi:10.1007/978-3-540-45146-4_24](https://doi.org/10.1007/978-3-540-45146-4_24). Shows that signing the Diffie–Hellman values alone can leave a party mistaken about whom it shares the key with, and adds a MAC over the identity under the new key: the binding to this exchange that panel 4 says a full protocol must add.
+- **Discrete logarithms faster than trying every value.** Paul C. van Oorschot, Michael J. Wiener. Parallel collision search with application to hash functions and discrete logarithms. 2nd ACM Conference on Computer and Communications Security (CCS ’94), pp. 210–218, 1994. [doi:10.1145/191177.191231](https://doi.org/10.1145/191177.191231). Runs Pollard’s rho and lambda ideas for discrete logarithms in parallel on many machines, with an elliptic-curve example: the kind of attack panel 3’s disclosure means when it says the best known attacks do better than trying every private value.
+- **Low-order and invalid-curve point attacks.** Cas Cremers, Dennis Jackson. Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman. IEEE Computer Security Foundations Symposium (CSF 2019), 2019. [doi:10.1109/CSF.2019.00013](https://doi.org/10.1109/CSF.2019.00013). Models how small-subgroup and invalid-curve points let an attacker steer protocols that assume a prime-order Diffie–Hellman group, finds such attacks on deployed protocols, and evaluates defences such as excluding low-order elements: background for the all-zero check the exchange exhibit reports.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/)
+- [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/)
+- [HTTPS Padlock](https://systemslibrarian.github.io/crypto-lab-https-padlock/)
+- [Locks and Keys](https://systemslibrarian.github.io/crypto-lab-locks-and-keys/)
+- [What Is PQC](https://systemslibrarian.github.io/crypto-lab-what-is-pqc/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

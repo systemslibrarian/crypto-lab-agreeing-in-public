@@ -76,6 +76,63 @@
       "editionNote": "CRYPTO 1985 proceedings published in 1986, following the publisher citation and copyright. Crossref omits the issued year; the 2000 online archive date is not used as the original publication year.",
       "catalogRowAtCheck": 28406,
       "catalogIdentityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Work identity only; no PDF byte-equivalence claim."
+    },
+    {
+      "doi": "10.1007/BF00124891",
+      "title": "Authentication and authenticated key exchanges",
+      "authors": [
+        "Whitfield Diffie",
+        "Paul C. van Oorschot",
+        "Michael J. Wiener"
+      ],
+      "year": 1992,
+      "venue": "Designs, Codes and Cryptography 2(2), pp. 107–125",
+      "catalogId": "CL15540",
+      "citation": "W. Diffie, P. C. van Oorschot, M. J. Wiener. Authentication and authenticated key exchanges. Designs, Codes and Cryptography 2(2), pp. 107–125, 1992.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/BF00124891",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-540-45146-4_24",
+      "title": "SIGMA: The ‘SIGn-and-MAc’ Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols",
+      "authors": [
+        "Hugo Krawczyk"
+      ],
+      "year": 2003,
+      "venue": "Advances in Cryptology – CRYPTO 2003, LNCS 2729, pp. 400–425",
+      "catalogId": "CL13277",
+      "citation": "Hugo Krawczyk. SIGMA: The ‘SIGn-and-MAc’ Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols. CRYPTO 2003, LNCS 2729, pp. 400–425, 2003.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-45146-4_24",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/191177.191231",
+      "title": "Parallel collision search with application to hash functions and discrete logarithms",
+      "authors": [
+        "Paul C. van Oorschot",
+        "Michael J. Wiener"
+      ],
+      "year": 1994,
+      "venue": "Proceedings of the 2nd ACM Conference on Computer and Communications Security, pp. 210–218",
+      "catalogId": "CL11323",
+      "citation": "Paul C. van Oorschot, Michael J. Wiener. Parallel collision search with application to hash functions and discrete logarithms. 2nd ACM Conference on Computer and Communications Security (CCS ’94), pp. 210–218, 1994.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/191177.191231",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/CSF.2019.00013",
+      "title": "Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman",
+      "authors": [
+        "Cas J. F. Cremers",
+        "Dennis Jackson"
+      ],
+      "year": 2019,
+      "venue": "IEEE Computer Security Foundations Symposium (CSF) 2019",
+      "catalogId": "CL279",
+      "citation": "Cas Cremers, Dennis Jackson. Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman. IEEE Computer Security Foundations Symposium (CSF 2019), 2019.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/CSF.2019.00013",
+      "checkedUtc": "2026-12-23",
+      "doiNote": "The catalog row CL279 carries no DOI (ePrint listing); its title, year and first author match the published CSF 2019 version, whose DOI OpenAlex resolves."
     }
   ],
   "enrichmentScope": "Minimum-four relevant catalog work selections for a deterministic password-derivation profile and the historical construction lineage of X25519 key agreement. Original publications and normative implementation standards preferred; teaching profiles and edition discrepancies are explicit.",
