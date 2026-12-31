@@ -107,6 +107,18 @@ describe('candidates X25519 treats as identical', () => {
     expect(attempt.recovered).toBe(false)
   })
 
+  it('does NOT recover when the lowest bit of the last byte is flipped', () => {
+    // "The last bit" is ambiguous in hex; the page names the clamped bit, and this
+    // is the reading that must fail.
+    const alice = generateKeyPair()
+    const bob = generateKeyPair()
+    const exchange = runExchange(alice, bob)
+    const twiddled = Uint8Array.from(alice.privateValue)
+    twiddled[31] ^= 0b0000_0001
+    const attempt = attemptRecovery(twiddled, bob.publicValue, exchange.aliceSide.shared, 1)
+    expect(attempt.recovered).toBe(false)
+  })
+
   it('does not recover from Bob\u2019s private value against Bob\u2019s own public value', () => {
     // The pairing the page's guess panel actually performs. Bob's private
     // value needs ALICE's public value, which this exercise never supplies --

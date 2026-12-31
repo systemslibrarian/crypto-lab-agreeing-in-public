@@ -323,8 +323,9 @@ export function eavesdropPanel(lab: Lab): HTMLElement {
           'X25519 does not use the 32 bytes exactly as you type them. RFC 7748 §5 fixes five of the ',
           '256 bits before the value is used — three at one end, two at the other — so two candidates ',
           'differing only in those five bits are the same private value as far as the function is ',
-          'concerned, and produce the same secret. Change the last bit of a working candidate and it ',
-          'still works; that is this rule, not a weakness. It is also why the space of genuinely ',
+          'concerned, and produce the same secret. Flip the top bit of the last byte, or one of the ',
+          'three lowest bits of the first byte, and a working candidate still works; that is this ',
+          'rule, not a weakness. Flipping any other bit changes the result. It is also why the space of genuinely ',
           'distinct private values is smaller than 32 random bytes would suggest.',
         ]),
         el('p', {}, [
